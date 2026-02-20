@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="container" style="display: flex; flex-wrap: wrap"></div>
+    <button>Click me!</button>
+    <script>
+      const btn = document.querySelector("button");
+      const container = document.querySelector(".container");
+      const URL = "./data.json";
+
+      async function addNewDog() {
+        const promise = await fetch(URL);
+        const data = await promise.json();
+        for (let i = 0; i < data.length; i++) {
+          const dessertInfo = document.createElement("div");
+          dessertInfo.innerHTML = ` <div style="border: 2px solid rebeccapurple ;padding:10px">
+            <h2>${data[i].name}</h2>
+            <img src="${data[i].image.desktop}" width="200" height="200"></img>
+            <h3>${data[i].category}</h3>
+            <h3>${data[i].price}</h3>
+          </div>`;
+          container.appendChild(dessertInfo);
+        }
+      }
+
+      btn.addEventListener("click", addNewDog);
+    </script>
+  </body>
+</html>
